@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+
+
+.vscode 
+.qodo
+.angular\cache\19.2.12\angular-project

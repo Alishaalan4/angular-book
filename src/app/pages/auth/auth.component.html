@@ -1,0 +1,95 @@
+<div class="auth-container fade-in">
+  <div class="auth-card">
+    <mat-tab-group animationDuration="300ms" class="auth-tabs">
+      <mat-tab label="Login">
+        <div class="tab-content">
+          <h2>Welcome Back!</h2>
+          <p class="subtitle">Sign in to your account</p>
+          
+          <form (ngSubmit)="onLogin()" class="auth-form">
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" [(ngModel)]="loginEmail" name="email" required>
+              <mat-icon matSuffix>email</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Password</mat-label>
+              <input matInput [type]="hidePassword ? 'password' : 'text'" [(ngModel)]="loginPassword" name="password" required>
+              <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+                <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+            </mat-form-field>
+
+            <div class="form-actions">
+              <mat-checkbox color="primary" class="remember-me-checkbox">Remember me</mat-checkbox>
+              <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+
+            <button mat-raised-button color="primary" type="submit" class="submit-button">
+              Login
+            </button>
+
+            <div class="social-login">
+              <p>Or login with</p>
+              <div class="social-buttons">
+                <button mat-stroked-button type="button">
+                  <mat-icon>alternate_email</mat-icon>
+                </button>
+                <button mat-stroked-button type="button">
+                  <mat-icon>work</mat-icon>
+                </button>
+                <button mat-stroked-button type="button">
+                  <mat-icon>phone_android</mat-icon>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Register">
+        <div class="tab-content">
+          <h2>Create Account</h2>
+          <p class="subtitle">Join our community today</p>
+          
+          <form (ngSubmit)="onRegister()" class="auth-form">
+            <div class="name-fields">
+              <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input matInput [(ngModel)]="firstName" name="firstName" required>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input matInput [(ngModel)]="lastName" name="lastName" required>
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" [(ngModel)]="registerEmail" name="email" required>
+              <mat-icon matSuffix>email</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Password</mat-label>
+              <input matInput [type]="hidePassword ? 'password' : 'text'" [(ngModel)]="registerPassword" name="password" required>
+              <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+                <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+            </mat-form-field>
+
+            <mat-checkbox color="primary" required class="terms-checkbox">
+              I agree to the Terms and Conditions
+            </mat-checkbox>
+
+            <button mat-raised-button color="primary" type="submit" class="submit-button">
+              Create Account
+            </button>
+          </form>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>
